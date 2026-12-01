@@ -94,12 +94,18 @@ export class SessionUtils {
   async getSessionHistory({
     txn_count,
     oid,
+    source,
   }: {
     txn_count: number;
     oid?: string;
+    // Only sessions started from this source, e.g. SCRIBE or EMR
+    source?: string;
   }): Promise<TGetTransactionHistoryResponse> {
     try {
-      const queryParams = `count=${txn_count}${oid ? `&oid=${oid}` : ''}`;
+      const params = new URLSearchParams({ count: String(txn_count) });
+      if (oid) params.set('oid', oid);
+      if (source) params.set('source', source);
+      const queryParams = params.toString();
       const response = await this.transport.request<{ data: unknown }>({
         method: 'GET',
         url: `${this.hosts.voiceV2}/transaction/history?${queryParams}`,

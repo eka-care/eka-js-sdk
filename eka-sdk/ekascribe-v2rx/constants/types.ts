@@ -248,6 +248,10 @@ export type TPostTransactionInitRequest = {
   audio_file_names?: string[];
   additional_data?: Record<string, unknown>;
   encounter_id?: string;
+  // Where the session was started, e.g. SCRIBE or EMR
+  source?: string;
+  // The id of the session's origin in that source, e.g. the session or appointment id
+  source_id?: string;
 };
 
 export interface TPostV1UploadAudioFilesRequest extends TPostTransactionInitRequest {

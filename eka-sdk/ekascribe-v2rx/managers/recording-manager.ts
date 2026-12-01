@@ -94,6 +94,8 @@ export class RecordingManager {
         communication_protocol: 'http',
         session_mode: request.mode,
         session_id: request.txn_id,
+        ...(request.source ? { source: request.source } : {}),
+        ...(request.source_id ? { source_id: request.source_id } : {}),
         ...(request.patient_details
           ? {
               patient_details: {
