@@ -248,6 +248,10 @@ export type TPostTransactionInitRequest = {
   audio_file_names?: string[];
   additional_data?: Record<string, unknown>;
   encounter_id?: string;
+  // Where the session was started, e.g. SCRIBE or EMR
+  source?: string;
+  // The id of the session's origin in that source, e.g. the session or appointment id
+  source_id?: string;
 };
 
 export interface TPostV1UploadAudioFilesRequest extends TPostTransactionInitRequest {
@@ -318,6 +322,20 @@ export type TGetTransactionHistoryResponse = {
   retrieved_count?: number;
 };
 
+export type TGetSessionHistoryRequest = {
+  txn_count: number;
+  // Rows to skip, for paging; sending it makes an empty page a 200, not a 404
+  offset?: number;
+  // Only sessions of this patient
+  oid?: string;
+  // Inclusive lower bound on created_at, as an ISO 8601 instant
+  from_date?: string;
+  // Inclusive upper bound on created_at, as an ISO 8601 instant
+  to_date?: string;
+  // Only sessions started from this source, e.g. SCRIBE or EMR
+  source?: string;
+};
+
 export type TSessionHistoryData = {
   created_at: string;
   b_id: string;
@@ -328,6 +346,11 @@ export type TSessionHistoryData = {
   uuid: string;
   oid: string;
   patient_details?: TPatientDetails;
+  additional_data?: TSessionDetailsAdditionalData;
+  // Where the session was started, e.g. SCRIBE or EMR
+  source?: string;
+  // The id of the session's origin in that source, e.g. the session or appointment id
+  source_id?: string;
 };
 
 export type TAudioChunksInfo = {
@@ -846,6 +869,10 @@ export type TGetV1SessionDetailsData = {
   request_templates: Record<string, []>;
   consultation_mode: string;
   model_type: string;
+  // Where the session was started, e.g. SCRIBE or EMR
+  source?: string;
+  // The id of the session's origin in that source, e.g. the session or appointment id
+  source_id?: string;
 };
 
 export type TGetV1SessionDetailsResponse = {
