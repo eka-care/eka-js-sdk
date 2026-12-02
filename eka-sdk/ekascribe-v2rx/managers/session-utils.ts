@@ -2,6 +2,7 @@ import { mapTransportError } from '../utils/map-transport-error';
 import {
   TGetConfigV2Response,
   TGetTransactionHistoryResponse,
+  TGetSessionHistoryRequest,
   TDeleteTransactionResponse,
   TPatchVoiceApiV3StatusRequest,
   TPatchVoiceApiV3StatusResponse,
@@ -91,24 +92,25 @@ export class SessionUtils {
 
   // --- Session CRUD ---
 
+  // Past sessions, newest first; offset, oid, date range and source are optional filters
   async getSessionHistory({
     txn_count,
+    offset,
     oid,
+    from_date,
+    to_date,
     source,
-  }: {
-    txn_count: number;
-    oid?: string;
-    // Only sessions started from this source, e.g. SCRIBE or EMR
-    source?: string;
-  }): Promise<TGetTransactionHistoryResponse> {
+  }: TGetSessionHistoryRequest): Promise<TGetTransactionHistoryResponse> {
     try {
       const params = new URLSearchParams({ count: String(txn_count) });
+      if (offset !== undefined) params.set('offset', String(offset));
       if (oid) params.set('oid', oid);
+      if (from_date) params.set('from_date', from_date);
+      if (to_date) params.set('to_date', to_date);
       if (source) params.set('source', source);
-      const queryParams = params.toString();
       const response = await this.transport.request<{ data: unknown }>({
         method: 'GET',
-        url: `${this.hosts.voiceV2}/transaction/history?${queryParams}`,
+        url: `${this.hosts.voiceV2}/transaction/history?${params.toString()}`,
       });
 
       return {

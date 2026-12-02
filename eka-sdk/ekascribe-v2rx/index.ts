@@ -59,6 +59,7 @@ export type {
   TPostCogResponse,
   TGetTransactionHistoryResponse,
   TSessionHistoryData,
+  TGetSessionHistoryRequest,
   TSessionStatus,
   TEventCallback,
   TEventCallbackData,
