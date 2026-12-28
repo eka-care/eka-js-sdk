@@ -44,5 +44,11 @@
   "dependencies": {
     "aws4fetch": "^1.0.20",
     "med-scribe-alliance-ts-sdk": "2.0.56"
+  },
+  "resolutions": {
+    "protobufjs": "^7.6.6"
+  },
+  "overrides": {
+    "protobufjs": "^7.6.6"
   }
 }

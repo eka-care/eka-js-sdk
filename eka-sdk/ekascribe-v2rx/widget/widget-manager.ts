@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import type { GetSessionStatusResponse, TemplateEntryData } from 'med-scribe-alliance-ts-sdk';
 import {
@@ -278,7 +279,8 @@ export class WidgetManager {
       if (targetData) {
         const content =
           typeof targetData === 'string' ? targetData : JSON.stringify(targetData, null, 2);
-        result.notesHtml = marked.parse(content) as string;
+        // Notes can contain raw HTML, so strip scripts before the widget renders them
+        result.notesHtml = DOMPurify.sanitize(marked.parse(content) as string);
       }
     }
 
