@@ -126,6 +126,7 @@ class EkaScribe {
       debug: config.allianceConfig?.debug ?? false,
       autoDiscovery: true,
       flavour: config.flavour,
+      clientId: config.clientId,
     });
 
     // Fetch well-known discovery document
