@@ -1073,7 +1073,7 @@ Used when no HTTP request took place, so they never collide with real HTTP statu
 | `network_error` | Network connectivity issue |
 | `unknown_error` | Unclassified error |
 | `unauthorized` | Authentication failed (invalid or expired token) |
-| `forbidden` | Insufficient permissions |
+| `forbidden` | Insufficient permissions, when the server sends no code of its own; otherwise its code, e.g. `scribe_blocked` |
 
 ---
 

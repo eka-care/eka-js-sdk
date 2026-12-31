@@ -73,7 +73,8 @@ export class OutputManager {
       status_code: number,
       response: TGetStatusApiResponse | null | undefined,
       message: string,
-      poll_status: 'timeout' | 'failed' | 'in-progress' | 'success'
+      poll_status: 'timeout' | 'failed' | 'in-progress' | 'success',
+      error_code?: TPollingResponse['error_code']
     ): TPollingResponse => {
       onPartialResultCb?.({
         txn_id,
@@ -86,6 +87,7 @@ export class OutputManager {
       return {
         response: response ?? null,
         status_code,
+        ...(error_code ? { error_code } : {}),
         errorMessage:
           poll_status === 'success' || poll_status === 'in-progress' ? undefined : message,
       };
@@ -126,7 +128,8 @@ export class OutputManager {
               status_code,
               response ?? null,
               'Unauthorized or Forbidden',
-              'failed'
+              'failed',
+              getResponse.error_code
             );
           }
 
