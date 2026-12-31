@@ -54,6 +54,11 @@ export function serverErrorCode(error: unknown): string | undefined {
   return (error.body as { error?: { code?: string } } | undefined)?.error?.code;
 }
 
+// A 403 keeps the server's own code, or 'forbidden' when it sent none.
+export function forbiddenCode(serverCode: unknown): ERROR_CODE {
+  return typeof serverCode === 'string' && serverCode ? (serverCode as ERROR_CODE) : ERROR_CODE.FORBIDDEN;
+}
+
 /** True for failures where the request never produced an HTTP response. */
 function networkFailureDetail(error: unknown): string | null {
   if (error instanceof DOMException && error.name === 'AbortError') {
@@ -74,7 +79,8 @@ function networkFailureDetail(error: unknown): string | null {
 export function mapTransportError(error: unknown, fallbackMessage: string): MappedError {
   if (error instanceof TransportError) {
     const { error_code, message } = classifyStatus(error.status, error.message);
-    return { error_code, status_code: error.status, message: `${fallbackMessage} ${message}` };
+    const code = error.status === SDK_STATUS_CODE.FORBIDDEN ? forbiddenCode(serverErrorCode(error)) : error_code;
+    return { error_code: code, status_code: error.status, message: `${fallbackMessage} ${message}` };
   }
 
   const networkDetail = networkFailureDetail(error);

@@ -1,7 +1,7 @@
 import type { ScribeError, SDKResult } from 'med-scribe-alliance-ts-sdk';
 import { SDK_STATUS_CODE } from '../constants/constant';
 import { ERROR_CODE } from '../constants/enums';
-import { MappedError } from './map-transport-error';
+import { forbiddenCode, type MappedError } from './map-transport-error';
 
 /** Missing `httpStatus` means no response arrived — falls back to 1005, never 200. */
 export function mapAllianceError(
@@ -38,7 +38,7 @@ function allianceErrorCode(error: ScribeError, fallbackErrorCode: ERROR_CODE): E
   }
 
   if (error.httpStatus === SDK_STATUS_CODE.FORBIDDEN) {
-    return ERROR_CODE.FORBIDDEN;
+    return forbiddenCode(error.code);
   }
 
   return fallbackErrorCode;

@@ -1015,7 +1015,7 @@ const ekascribe = getEkaScribeInstance({
 | `network_error` | Network connectivity issue |
 | `unknown_error` | Unclassified error |
 | `unauthorized` | Authentication failed (invalid or expired token) |
-| `forbidden` | Insufficient permissions |
+| `forbidden` | Insufficient permissions, when the server sends no code of its own; otherwise its code, e.g. `scribe_blocked` |
 
 ---
 
